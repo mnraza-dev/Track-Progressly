@@ -3,12 +3,12 @@ import {
   FlatList,
   RefreshControl,
   StyleSheet,
-  TouchableOpacity,
   useColorScheme,
   View,
 } from "react-native";
 import { Chip, Text } from "react-native-paper";
 import { useRouter } from "expo-router";
+import { AnimatedCard } from "@/components/AnimatedCard";
 import { palette } from "@/constants/theme";
 import { useWorkspace } from "@/hooks/useWorkspace";
 
@@ -84,9 +84,9 @@ export default function NotesScreen() {
         refreshControl={
           <RefreshControl refreshing={isRefetching} onRefresh={() => void refetch()} />
         }
-        renderItem={({ item }) => (
-          <TouchableOpacity
-            activeOpacity={0.85}
+        renderItem={({ item, index }) => (
+          <AnimatedCard
+            delay={Math.min(index * 50, 300)}
             onPress={() =>
               router.push({
                 pathname: "/course/[courseId]",
@@ -124,7 +124,7 @@ export default function NotesScreen() {
             <Text variant="bodyMedium" style={{ color: colors.text }}>
               {item.content}
             </Text>
-          </TouchableOpacity>
+          </AnimatedCard>
         )}
         ListEmptyComponent={
           <View style={styles.empty}>

@@ -3,6 +3,7 @@ import { ActivityIndicator, useColorScheme, View } from "react-native";
 import { Button, Text } from "react-native-paper";
 import { Stack, useRouter, useSegments } from "expo-router";
 import { useAuth } from "@clerk/expo";
+import { SafeAreaProvider } from "react-native-safe-area-context";
 import { AppProviders } from "@/providers/AppProviders";
 import { palette } from "@/constants/theme";
 
@@ -96,8 +97,10 @@ function AuthGate() {
 
 export default function RootLayout() {
   return (
-    <AppProviders>
-      <AuthGate />
-    </AppProviders>
+    <SafeAreaProvider>
+      <AppProviders>
+        <AuthGate />
+      </AppProviders>
+    </SafeAreaProvider>
   );
 }

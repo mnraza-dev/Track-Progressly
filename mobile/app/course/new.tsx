@@ -57,10 +57,14 @@ export default function NewCourseScreen() {
         category: category.trim() || "Development",
       });
       await invalidate();
-      router.replace({
-        pathname: "/course/[courseId]",
-        params: { courseId },
-      });
+      if (courseId) {
+        router.replace({
+          pathname: "/course/[courseId]",
+          params: { courseId },
+        });
+      } else {
+        router.replace("/(tabs)/courses");
+      }
     } catch (err) {
       Alert.alert(
         "Save failed",

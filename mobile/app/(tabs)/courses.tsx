@@ -4,13 +4,13 @@ import {
   FlatList,
   RefreshControl,
   StyleSheet,
-  TouchableOpacity,
   useColorScheme,
   View,
 } from "react-native";
 import { Chip, FAB, ProgressBar, Searchbar, Text } from "react-native-paper";
 import { useRouter } from "expo-router";
 import { Star } from "lucide-react-native";
+import { AnimatedCard } from "@/components/AnimatedCard";
 import { palette } from "@/constants/theme";
 import { useWorkspace } from "@/hooks/useWorkspace";
 import type { Course } from "@/types/workspace";
@@ -50,12 +50,12 @@ export default function CoursesScreen() {
     );
   }
 
-  const renderCourse = ({ item }: { item: Course }) => {
+  const renderCourse = ({ item, index }: { item: Course; index: number }) => {
     const done = item.videos.filter((v) => v.progress.is_completed).length;
     const total = item.videos.length || 1;
     return (
-      <TouchableOpacity
-        activeOpacity={0.85}
+      <AnimatedCard
+        delay={Math.min(index * 50, 300)}
         onPress={() =>
           router.push({
             pathname: "/course/[courseId]",
@@ -87,7 +87,7 @@ export default function CoursesScreen() {
           color={colors.primary}
           style={styles.progressBar}
         />
-      </TouchableOpacity>
+      </AnimatedCard>
     );
   };
 

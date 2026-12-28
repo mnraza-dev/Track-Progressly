@@ -143,10 +143,7 @@ export default function CourseDetailScreen() {
   };
 
   return (
-    <ScrollView
-      style={{ flex: 1, backgroundColor: colors.background }}
-      contentContainerStyle={styles.container}
-    >
+    <View style={{ flex: 1, backgroundColor: colors.background }}>
       <View style={styles.playerWrap}>
         <YoutubePlayer
           ref={playerRef}
@@ -154,6 +151,11 @@ export default function CourseDetailScreen() {
           videoId={activeLesson.youtube_video_id}
         />
       </View>
+
+      <ScrollView
+        style={{ flex: 1 }}
+        contentContainerStyle={styles.container}
+      >
 
       <View
         style={[
@@ -311,7 +313,8 @@ export default function CourseDetailScreen() {
           ))}
         </View>
       ) : null}
-    </ScrollView>
+      </ScrollView>
+    </View>
   );
 }
 

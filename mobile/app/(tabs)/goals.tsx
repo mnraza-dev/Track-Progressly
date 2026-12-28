@@ -10,6 +10,7 @@ import {
 import {
   Button,
   IconButton,
+  ProgressBar,
   SegmentedButtons,
   Text,
   TextInput,
@@ -80,6 +81,25 @@ export default function GoalsScreen() {
     return "Weekly Minutes";
   };
 
+  const getGoalProgress = (goal: Goal) => {
+    const today = new Date().toISOString().slice(0, 10);
+    const todayAct = workspace.activity.find((a) => a.day === today);
+    if (goal.goal_type === "daily_minutes") {
+      const current = Math.round((todayAct?.active_seconds ?? 0) / 60);
+      return { current, ratio: Math.min(1, current / (goal.target_value || 1)) };
+    }
+    if (goal.goal_type === "daily_videos") {
+      const current = todayAct?.videos_completed ?? 0;
+      return { current, ratio: Math.min(1, current / (goal.target_value || 1)) };
+    }
+    const weekAgo = new Date(Date.now() - 6 * 86400000).toISOString().slice(0, 10);
+    const weeklySeconds = workspace.activity
+      .filter((a) => a.day >= weekAgo)
+      .reduce((sum, a) => sum + a.active_seconds, 0);
+    const current = Math.round(weeklySeconds / 60);
+    return { current, ratio: Math.min(1, current / (goal.target_value || 1)) };
+  };
+
   return (
     <ScrollView
       style={{ flex: 1, backgroundColor: colors.background }}
@@ -134,29 +154,37 @@ export default function GoalsScreen() {
             </Text>
           </View>
         ) : (
-          workspace.goals.map((goal) => (
-            <View
-              key={goal.id}
-              style={[
-                styles.goalRow,
-                { backgroundColor: colors.surface, borderColor: colors.border },
-              ]}
-            >
-              <View style={{ flex: 1 }}>
-                <Text variant="titleSmall" style={{ color: colors.text, fontWeight: "700" }}>
-                  {formatLabel(goal.goal_type)}
-                </Text>
-                <Text variant="bodySmall" style={{ color: colors.textMuted }}>
-                  Target: {goal.target_value}
-                </Text>
+          workspace.goals.map((goal) => {
+            const prog = getGoalProgress(goal);
+            return (
+              <View
+                key={goal.id}
+                style={[
+                  styles.goalRow,
+                  { backgroundColor: colors.surface, borderColor: colors.border },
+                ]}
+              >
+                <View style={{ flex: 1, gap: 6 }}>
+                  <Text variant="titleSmall" style={{ color: colors.text, fontWeight: "700" }}>
+                    {formatLabel(goal.goal_type)}
+                  </Text>
+                  <Text variant="bodySmall" style={{ color: colors.textMuted }}>
+                    {prog.current} / {goal.target_value} ({Math.round(prog.ratio * 100)}%)
+                  </Text>
+                  <ProgressBar
+                    progress={prog.ratio}
+                    color={colors.primary}
+                    style={{ height: 5, borderRadius: 3 }}
+                  />
+                </View>
+                <IconButton
+                  icon="delete-outline"
+                  iconColor={colors.danger}
+                  onPress={() => handleDeleteGoal(goal.id)}
+                />
               </View>
-              <IconButton
-                icon="delete-outline"
-                iconColor={colors.danger}
-                onPress={() => handleDeleteGoal(goal.id)}
-              />
-            </View>
-          ))
+            );
+          })
         )}
       </View>
     </ScrollView>

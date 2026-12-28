@@ -14,7 +14,7 @@ export async function fetchYouTubePreview(
       "Content-Type": "application/json",
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
     },
-    body: JSON.stringify({ url }),
+    body: JSON.stringify({ input: url }),
   });
 
   const data = await response.json().catch(() => ({}));

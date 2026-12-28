@@ -10,6 +10,11 @@ import { Button, Switch, Text, TextInput } from "react-native-paper";
 import { useAuth, useUser } from "@clerk/expo";
 import { palette } from "@/constants/theme";
 import { useInvalidateWorkspace, useWorkspace } from "@/hooks/useWorkspace";
+import {
+  cancelDailyStudyReminder,
+  isDailyReminderScheduled,
+  scheduleDailyStudyReminder,
+} from "@/lib/notifications";
 import { updateProfile } from "@/lib/supabase";
 
 export default function SettingsScreen() {
@@ -24,6 +29,7 @@ export default function SettingsScreen() {
   const [dailyMinutes, setDailyMinutes] = useState("30");
   const [autoComplete, setAutoComplete] = useState(false);
   const [weekendRest, setWeekendRest] = useState(false);
+  const [reminderEnabled, setReminderEnabled] = useState(false);
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
@@ -32,6 +38,27 @@ export default function SettingsScreen() {
     setAutoComplete(Boolean(workspace.profile.auto_complete));
     setWeekendRest(Boolean(workspace.profile.weekend_rest));
   }, [workspace.profile]);
+
+  useEffect(() => {
+    isDailyReminderScheduled().then(setReminderEnabled).catch(() => {});
+  }, []);
+
+  const handleToggleReminder = async (next: boolean) => {
+    if (next) {
+      const ok = await scheduleDailyStudyReminder(20, 0);
+      if (!ok) {
+        Alert.alert(
+          "Permission required",
+          "Enable notifications in Android Settings to receive daily study reminders.",
+        );
+        return;
+      }
+      setReminderEnabled(true);
+    } else {
+      await cancelDailyStudyReminder();
+      setReminderEnabled(false);
+    }
+  };
 
   const handleSave = async () => {
     const mins = parseInt(dailyMinutes, 10);
@@ -123,6 +150,15 @@ export default function SettingsScreen() {
             Weekend rest days
           </Text>
           <Switch value={weekendRest} onValueChange={setWeekendRest} />
+        </View>
+        <View style={styles.switchRow}>
+          <Text style={{ color: colors.text, flex: 1 }}>
+            Daily study reminder (8:00 PM)
+          </Text>
+          <Switch
+            value={reminderEnabled}
+            onValueChange={handleToggleReminder}
+          />
         </View>
         <Button mode="contained" onPress={handleSave} loading={saving}>
           Save Preferences
