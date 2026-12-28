@@ -1,0 +1,103 @@
+import React, { useEffect, useState } from "react";
+import { ActivityIndicator, useColorScheme, View } from "react-native";
+import { Button, Text } from "react-native-paper";
+import { Stack, useRouter, useSegments } from "expo-router";
+import { useAuth } from "@clerk/expo";
+import { AppProviders } from "@/providers/AppProviders";
+import { palette } from "@/constants/theme";
+
+function AuthGate() {
+  const { isLoaded, isSignedIn } = useAuth();
+  const segments = useSegments();
+  const router = useRouter();
+  const scheme = useColorScheme();
+  const colors = scheme === "dark" ? palette.dark : palette.light;
+
+  const [timedOut, setTimedOut] = useState(false);
+
+  useEffect(() => {
+    if (isLoaded) return;
+    const timer = setTimeout(() => setTimedOut(true), 8000);
+    return () => clearTimeout(timer);
+  }, [isLoaded]);
+
+  useEffect(() => {
+    if (!isLoaded) return;
+    const inAuthGroup = segments[0] === "(auth)";
+    if (!isSignedIn && !inAuthGroup) {
+      router.replace("/(auth)/sign-in");
+    } else if (isSignedIn && inAuthGroup) {
+      router.replace("/(tabs)");
+    }
+  }, [isLoaded, isSignedIn, segments, router]);
+
+  if (!isLoaded && !timedOut) {
+    return (
+      <View
+        style={{
+          flex: 1,
+          alignItems: "center",
+          justifyContent: "center",
+          backgroundColor: colors.background,
+          padding: 24,
+          gap: 12,
+        }}
+      >
+        <ActivityIndicator size="large" color={colors.primary} />
+        <Text style={{ color: colors.textMuted }}>Loading TrackProgressly...</Text>
+      </View>
+    );
+  }
+
+  if (!isLoaded && timedOut) {
+    return (
+      <View
+        style={{
+          flex: 1,
+          alignItems: "center",
+          justifyContent: "center",
+          backgroundColor: colors.background,
+          padding: 24,
+          gap: 12,
+        }}
+      >
+        <Text style={{ color: colors.text, textAlign: "center" }}>
+          Taking longer than usual to initialize authentication. Check your
+          internet connection.
+        </Text>
+        <Button mode="contained" onPress={() => router.replace("/(auth)/sign-in")}>
+          Continue to Sign In
+        </Button>
+      </View>
+    );
+  }
+
+  return (
+    <Stack
+      screenOptions={{
+        headerStyle: { backgroundColor: colors.surface },
+        headerTintColor: colors.text,
+        contentStyle: { backgroundColor: colors.background },
+      }}
+    >
+      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+      <Stack.Screen name="(auth)" options={{ headerShown: false }} />
+      <Stack.Screen
+        name="course/[courseId]"
+        options={{ title: "Course", headerBackTitle: "Back" }}
+      />
+      <Stack.Screen
+        name="course/new"
+        options={{ title: "Import Course", presentation: "modal" }}
+      />
+    </Stack>
+  );
+}
+
+export default function RootLayout() {
+  return (
+    <AppProviders>
+      <AuthGate />
+    </AppProviders>
+  );
+}
