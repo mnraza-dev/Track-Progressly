@@ -48,38 +48,28 @@ export default function TabLayout() {
           justifyContent: "center",
           alignItems: "center",
         },
-        tabBarBackground: () => (
-          <BlurView
-            intensity={70}
-            tint={scheme === "dark" ? "dark" : "light"}
-            style={StyleSheet.absoluteFill}
-          />
-        ),
         tabBarStyle: {
-          position: "absolute",
-          left: 16,
-          right: 16,
-          bottom: Math.max(insets.bottom, 12),
-          height: 64,
-          borderRadius: 24,
-          overflow: "hidden",
-          backgroundColor: "transparent",
+          height: 62,
+          backgroundColor: scheme === "dark" ? "#0F172A" : "#FFFFFF",
           borderTopWidth: 1,
-          borderWidth: 1,
-          borderColor: colors.border,
+          borderTopColor: scheme === "dark" ? "#1E293B" : "#E2E8F0",
           paddingTop: 6,
-          paddingBottom: Platform.OS === "android" ? 6 : 6,
-          elevation: 10,
-          shadowColor: "#000",
-          shadowOffset: { width: 0, height: 6 },
-          shadowOpacity: 0.14,
-          shadowRadius: 12,
+          paddingBottom: Platform.OS === "android" ? 8 : 6,
+          elevation: 0,
         },
-        headerStyle: { backgroundColor: colors.primary },
-        headerTintColor: "#FFFFFF",
+        headerStyle: {
+          backgroundColor: scheme === "dark" ? "#0F172A" : "#FFFFFF",
+        },
+        headerTintColor: colors.text,
+        headerShadowVisible: false,
         headerRight: () => (
-          <View style={styles.headerBadge}>
-            <Sparkles size={16} color="#FFFFFF" />
+          <View
+            style={[
+              styles.headerBadge,
+              { backgroundColor: colors.primarySoft },
+            ]}
+          >
+            <Sparkles size={16} color={colors.primary} />
           </View>
         ),
       }}

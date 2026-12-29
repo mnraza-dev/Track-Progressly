@@ -157,6 +157,15 @@ export default function SignInScreen() {
             disabled={isBusy}
           />
 
+          <TouchableOpacity
+            onPress={() => router.push("/(auth)/forgot-password")}
+            style={{ alignSelf: "flex-end" }}
+          >
+            <Text style={{ color: colors.primary, fontSize: 13, fontWeight: "600" }}>
+              Forgot password?
+            </Text>
+          </TouchableOpacity>
+
           <Button
             mode="contained"
             onPress={handleSignIn}

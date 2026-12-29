@@ -10,7 +10,6 @@ import "./chai.css";
 import "./rewards.css";
 import "./quiz.css";
 import "./illustrations.css";
-import { SceneProvider } from "@/components/three/scene-provider";
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import { TourProvider } from "@/components/tour/tour-context";
 import { ProductTour } from "@/components/tour/product-tour";
@@ -53,19 +52,17 @@ export default function RootLayout({
       >
         <body className="min-h-full flex flex-col">
           <ThemeProvider>
-            <SceneProvider>
-              <TourProvider>
-                <Script
-                  src="/sw-register.js"
-                  strategy="afterInteractive"
-                  data-enabled={
-                    process.env.NODE_ENV === "production" ? "true" : "false"
-                  }
-                />
-                {children}
-                <ProductTour />
-              </TourProvider>
-            </SceneProvider>
+            <TourProvider>
+              <Script
+                src="/sw-register.js"
+                strategy="afterInteractive"
+                data-enabled={
+                  process.env.NODE_ENV === "production" ? "true" : "false"
+                }
+              />
+              {children}
+              <ProductTour />
+            </TourProvider>
           </ThemeProvider>
         </body>
       </html>

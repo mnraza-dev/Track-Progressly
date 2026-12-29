@@ -3,9 +3,11 @@ import { ActivityIndicator, useColorScheme, View } from "react-native";
 import { Button, Text } from "react-native-paper";
 import { Stack, useRouter, useSegments } from "expo-router";
 import { useAuth } from "@clerk/expo";
+import * as SecureStore from "expo-secure-store";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { AppProviders } from "@/providers/AppProviders";
 import { palette } from "@/constants/theme";
+import { ONBOARDING_KEY } from "@/app/(auth)/onboarding";
 
 function AuthGate() {
   const { isLoaded, isSignedIn } = useAuth();
@@ -26,7 +28,13 @@ function AuthGate() {
     if (!isLoaded) return;
     const inAuthGroup = segments[0] === "(auth)";
     if (!isSignedIn && !inAuthGroup) {
-      router.replace("/(auth)/sign-in");
+      SecureStore.getItemAsync(ONBOARDING_KEY)
+        .then((seen) => {
+          router.replace(seen ? "/(auth)/sign-in" : "/(auth)/onboarding");
+        })
+        .catch(() => {
+          router.replace("/(auth)/onboarding");
+        });
     } else if (isSignedIn && inAuthGroup) {
       router.replace("/(tabs)");
     }
@@ -69,6 +77,22 @@ function AuthGate() {
         <Button mode="contained" onPress={() => router.replace("/(auth)/sign-in")}>
           Continue to Sign In
         </Button>
+      </View>
+    );
+  }
+
+  const inAuthGroup = segments[0] === "(auth)";
+  if (!isSignedIn && !inAuthGroup) {
+    return (
+      <View
+        style={{
+          flex: 1,
+          alignItems: "center",
+          justifyContent: "center",
+          backgroundColor: colors.background,
+        }}
+      >
+        <ActivityIndicator size="large" color={colors.primary} />
       </View>
     );
   }
