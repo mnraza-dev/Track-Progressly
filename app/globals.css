@@ -5,18 +5,18 @@
 
 :root {
   color-scheme: light;
-  --background: #faf9f6;
-  --foreground: #201d1a;
+  --background: #edf7ff;
+  --foreground: #0f172a;
   --card: #ffffff;
-  --card-foreground: #201d1a;
+  --card-foreground: #0f172a;
   --popover: #ffffff;
-  --popover-foreground: #201d1a;
-  --primary: #24201c;
+  --popover-foreground: #0f172a;
+  --primary: #2563eb;
   --primary-foreground: #ffffff;
-  --secondary: #efebe5;
-  --secondary-foreground: #332c25;
-  --muted: #f0ede8;
-  --muted-foreground: #686057;
+  --secondary: #f1f5f9;
+  --secondary-foreground: #1e293b;
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
   --accent: #f4e7d9;
   --accent-foreground: #70370e;
   --brand-accent: #a54b0b;

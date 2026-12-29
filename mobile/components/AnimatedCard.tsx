@@ -24,7 +24,17 @@ export function AnimatedCard({ children, style, delay = 0, onPress }: Props) {
   const content = (
     <Animated.View
       entering={FadeInDown.delay(delay).springify().damping(16)}
-      style={[animatedStyle, style]}
+      style={[
+        {
+          shadowColor: "#0F172A",
+          shadowOffset: { width: 0, height: 6 },
+          shadowOpacity: 0.08,
+          shadowRadius: 14,
+          elevation: 4,
+        },
+        animatedStyle,
+        style,
+      ]}
     >
       {children}
     </Animated.View>
