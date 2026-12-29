@@ -1,5 +1,5 @@
 import React from "react";
-import { Pressable, type StyleProp, type ViewStyle } from "react-native";
+import { Pressable, useColorScheme, type StyleProp, type ViewStyle } from "react-native";
 import Animated, {
   FadeInDown,
   useAnimatedStyle,
@@ -16,6 +16,8 @@ type Props = {
 
 export function AnimatedCard({ children, style, delay = 0, onPress }: Props) {
   const scale = useSharedValue(1);
+  const scheme = useColorScheme();
+  const isDark = scheme === "dark";
 
   const animatedStyle = useAnimatedStyle(() => ({
     transform: [{ scale: scale.value }],
@@ -26,11 +28,13 @@ export function AnimatedCard({ children, style, delay = 0, onPress }: Props) {
       entering={FadeInDown.delay(delay).springify().damping(16)}
       style={[
         {
-          shadowColor: "#0F172A",
-          shadowOffset: { width: 0, height: 6 },
-          shadowOpacity: 0.08,
-          shadowRadius: 14,
-          elevation: 4,
+          shadowColor: isDark ? "#000000" : "#0F172A",
+          shadowOffset: { width: 0, height: 8 },
+          shadowOpacity: isDark ? 0.45 : 0.12,
+          shadowRadius: 16,
+          elevation: 6,
+          borderBottomWidth: 3,
+          borderBottomColor: isDark ? "rgba(255,255,255,0.16)" : "#CBD5E1",
         },
         animatedStyle,
         style,
