@@ -43,6 +43,11 @@
   --scene-border: #37312b;
   --scene-selected: #35271e;
   --scene-hover: #26211d;
+  --surface: var(--card);
+  --surface-soft: var(--muted);
+  --text-secondary: var(--muted-foreground);
+  --sidebar-width: 236px;
+  --shadow: 0 2px 8px #211b1404;
 }
 
 [data-slot="card"],
@@ -53,12 +58,6 @@
 .dark [data-slot="card"],
 .dark .studio-card {
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45), 0 3px 0 rgba(255, 255, 255, 0.12);
-}
-  --surface: var(--card);
-  --surface-soft: var(--muted);
-  --text-secondary: var(--muted-foreground);
-  --sidebar-width: 236px;
-  --shadow: 0 2px 8px #211b1404;
 }
 .dark {
   color-scheme: dark;
