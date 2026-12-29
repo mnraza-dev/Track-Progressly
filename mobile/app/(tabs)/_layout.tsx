@@ -49,12 +49,12 @@ export default function TabLayout() {
           alignItems: "center",
         },
         tabBarStyle: {
-          height: 62,
+          height: 60 + insets.bottom,
           backgroundColor: scheme === "dark" ? "#0F172A" : "#FFFFFF",
           borderTopWidth: 1,
           borderTopColor: scheme === "dark" ? "#1E293B" : "#E2E8F0",
           paddingTop: 6,
-          paddingBottom: Platform.OS === "android" ? 8 : 6,
+          paddingBottom: Math.max(insets.bottom, 8),
           elevation: 0,
         },
         headerStyle: {
