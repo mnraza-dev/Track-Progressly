@@ -29,6 +29,7 @@ const nextConfig: NextConfig = {
       bodySizeLimit: "25mb",
     },
     agentFeedback: true,
+    agentUpgrade: "security",
   },
   cacheComponents: true,
   partialPrefetching: true,
