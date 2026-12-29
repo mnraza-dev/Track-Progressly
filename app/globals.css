@@ -52,12 +52,15 @@
 
 [data-slot="card"],
 .studio-card {
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06), 0 3px 0 #cbd5e1;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: 12px 19px 13px -5px rgba(0, 0, 0, 0.1);
+  transition: border-color 0.3s, opacity 0.3s, transform 0.2s;
 }
 
 .dark [data-slot="card"],
 .dark .studio-card {
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45), 0 3px 0 rgba(255, 255, 255, 0.12);
+  box-shadow: 12px 19px 13px -5px rgba(0, 0, 0, 0.45);
 }
 .dark {
   color-scheme: dark;
