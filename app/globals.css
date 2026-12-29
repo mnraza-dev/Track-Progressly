@@ -51,16 +51,51 @@
 }
 
 [data-slot="card"],
-.studio-card {
+.studio-card,
+.surface-card,
+.bento-card,
+.panel-card,
+.practice-queue-panel,
+[class*="-panel"]:not(.dashboard-panels),
+main [class*="rounded-2xl"],
+main [class*="rounded-xl"] {
   border-radius: 16px;
   border: 1px solid var(--border);
-  box-shadow: 12px 19px 13px -5px rgba(0, 0, 0, 0.1);
-  transition: border-color 0.3s, opacity 0.3s, transform 0.2s;
+  box-shadow: 12px 24px 32px -4px rgba(0, 0, 0, 0.14);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-slot="card"]:hover,
+.studio-card:hover,
+.surface-card:hover,
+.bento-card:hover,
+.panel-card:hover,
+.practice-queue-panel:hover,
+[class*="-panel"]:not(.dashboard-panels):hover {
+  transform: translateY(-2px);
+}
+
+[data-slot="card"]:active,
+.studio-card:active,
+.surface-card:active,
+.bento-card:active,
+.panel-card:active,
+.practice-queue-panel:active,
+[class*="-panel"]:not(.dashboard-panels):active {
+  transform: translateY(2px);
 }
 
 .dark [data-slot="card"],
-.dark .studio-card {
-  box-shadow: 12px 19px 13px -5px rgba(0, 0, 0, 0.45);
+.dark .studio-card,
+.dark .surface-card,
+.dark .bento-card,
+.dark .panel-card,
+.dark .practice-queue-panel,
+.dark [class*="-panel"],
+.dark main [class*="rounded-2xl"],
+.dark main [class*="rounded-xl"] {
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 4px 0 rgba(255, 255, 255, 0.22), 0 18px 36px -4px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.16);
 }
 .dark {
   color-scheme: dark;
